@@ -263,6 +263,222 @@ div[data-baseweb="popover"] [aria-selected="true"]{background:#155064!important;
     border-radius:14px!important;padding:8px!important;
 }
 
+
+/* V8: compact button-based navigation with a clear selected state */
+[data-testid="stSidebar"] .nav-group-label {
+    margin: 17px 0 7px !important;
+    padding-left: 3px;
+    color: #7897ad !important;
+    font-size: .65rem !important;
+    letter-spacing: .17em !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button {
+    min-height: 38px !important;
+    padding: .42rem .72rem !important;
+    border-radius: 9px !important;
+    text-align: left !important;
+    font-size: .86rem !important;
+    font-weight: 600 !important;
+    transition: background .16s ease, border-color .16s ease, transform .16s ease !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button[kind="secondary"] {
+    color: #b8cad8 !important;
+    background: rgba(13, 32, 49, .52) !important;
+    border: 1px solid rgba(126, 159, 184, .12) !important;
+    box-shadow: none !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button[kind="secondary"]:hover {
+    color: #f3fbff !important;
+    background: rgba(25, 59, 78, .72) !important;
+    border-color: rgba(61, 218, 202, .35) !important;
+    transform: translateX(2px);
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button[kind="primary"] {
+    color: #f4fffd !important;
+    background: linear-gradient(100deg, rgba(27, 185, 170, .25), rgba(17, 54, 72, .96)) !important;
+    border: 1px solid rgba(61, 218, 202, .55) !important;
+    box-shadow: inset 3px 0 0 #35d5c3, 0 4px 14px rgba(0, 0, 0, .10) !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button p {
+    text-align: left !important;
+}
+
+/* V10: final sidebar refinement — controls, rhythm and navigation */
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: .48rem !important;
+}
+[data-testid="stSidebar"] .sidebar-brand {
+    padding: 11px 12px 12px !important;
+    margin-bottom: 12px !important;
+}
+[data-testid="stSidebar"] .sidebar-section-label {
+    margin: 13px 0 6px !important;
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] hr,
+[data-testid="stSidebar"] hr {
+    margin: .65rem 0 .8rem !important;
+    border-color: rgba(126, 159, 184, .16) !important;
+}
+/* Streamlit/BaseWeb controls have several nested surfaces; style each layer
+   so browser defaults cannot reintroduce the brown input background. */
+[data-testid="stSidebar"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-baseweb="base-input"],
+[data-testid="stSidebar"] [data-baseweb="select"] {
+    background: #102338 !important;
+    border-radius: 10px !important;
+}
+[data-testid="stSidebar"] [data-baseweb="input"] > div,
+[data-testid="stSidebar"] [data-baseweb="base-input"] > div,
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background: #102338 !important;
+    border: 1px solid #31516a !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+[data-testid="stSidebar"] [data-baseweb="input"] input,
+[data-testid="stSidebar"] [data-baseweb="base-input"] input,
+[data-testid="stSidebar"] [data-baseweb="select"] input,
+[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"] {
+    background: transparent !important;
+    color: #edf5fb !important;
+    -webkit-text-fill-color: #edf5fb !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {
+    fill: #b9d0df !important;
+}
+[data-testid="stSidebar"] [data-baseweb="input"] > div:focus-within,
+[data-testid="stSidebar"] [data-baseweb="select"] > div:focus-within {
+    border-color: #35cbbb !important;
+    box-shadow: 0 0 0 1px rgba(53, 203, 187, .18) !important;
+}
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    margin-bottom: 2px !important;
+}
+/* Keep navigation cards aligned consistently, including their icon glyphs. */
+[data-testid="stSidebar"] [data-testid="stButton"] > button {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: .55rem !important;
+    min-height: 37px !important;
+    padding: .38rem .72rem !important;
+    text-align: left !important;
+    line-height: 1.25 !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button > div {
+    width: 100% !important;
+    justify-content: flex-start !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button p {
+    width: 100% !important;
+    text-align: left !important;
+    margin: 0 !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button[kind="primary"] {
+    background: linear-gradient(105deg, rgba(24, 153, 145, .24), rgba(16, 48, 65, .92)) !important;
+    border-color: rgba(61, 218, 202, .48) !important;
+    box-shadow: inset 3px 0 0 #35cbbb !important;
+}
+@media (max-width: 760px) {
+    [data-testid="stSidebar"] .sidebar-brand { padding: 10px !important; }
+    [data-testid="stSidebar"] [data-testid="stButton"] > button { min-height: 40px !important; }
+}
+
+
+/* V11: spacing and control-surface corrections based on V10 browser screenshots */
+[data-testid="stSidebar"] .nav-group-label {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    clear: both !important;
+    line-height: 1.45 !important;
+    margin: 20px 0 11px !important;
+    padding: 0 3px 2px !important;
+}
+[data-testid="stSidebar"] .nav-group-label:first-child {
+    margin-top: 13px !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] {
+    margin-top: 1px !important;
+    margin-bottom: 2px !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button {
+    margin: 0 !important;
+}
+/* BaseWeb select uses nested surfaces for the value and dropdown-arrow area.
+   Apply the same navy surface to each layer to eliminate the brown segment. */
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-baseweb="select"] > div > div,
+[data-testid="stSidebar"] [data-baseweb="select"] > div > div > div,
+[data-testid="stSidebar"] [data-baseweb="select"] [role="combobox"],
+[data-testid="stSidebar"] [data-baseweb="select"] [aria-hidden="true"] {
+    background-color: #102338 !important;
+    border-color: #31516a !important;
+    box-shadow: none !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {
+    color: #c7d8e6 !important;
+    fill: #c7d8e6 !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"]:focus-within > div {
+    border-color: #35cbbb !important;
+    box-shadow: 0 0 0 1px rgba(53, 203, 187, .18) !important;
+}
+[data-testid="stSidebar"] [data-baseweb="input"] > div,
+[data-testid="stSidebar"] [data-baseweb="base-input"] > div {
+    border-color: #31516a !important;
+    box-shadow: none !important;
+}
+[data-testid="stSidebar"] [data-baseweb="input"]:focus-within > div,
+[data-testid="stSidebar"] [data-baseweb="base-input"]:focus-within > div {
+    border-color: #35cbbb !important;
+    box-shadow: 0 0 0 1px rgba(53, 203, 187, .18) !important;
+}
+
+/* V12: force every sidebar control layer onto the same navy surface. */
+[data-testid="stSidebar"] div[data-baseweb="input"] > div,
+[data-testid="stSidebar"] div[data-baseweb="base-input"] > div,
+[data-testid="stSidebar"] div[data-baseweb="select"] > div,
+[data-testid="stSidebar"] div[data-baseweb="select"] > div > div,
+[data-testid="stSidebar"] div[data-baseweb="select"] > div > div > div,
+[data-testid="stSidebar"] div[data-baseweb="select"] [role="combobox"] {
+    background: #102338 !important;
+    background-color: #102338 !important;
+    border-color: #31516a !important;
+    box-shadow: none !important;
+}
+[data-testid="stSidebar"] div[data-baseweb="input"] input,
+[data-testid="stSidebar"] div[data-baseweb="base-input"] input,
+[data-testid="stSidebar"] div[data-baseweb="select"] input,
+[data-testid="stSidebar"] div[data-baseweb="select"] [role="combobox"] {
+    color: #edf5fb !important;
+    -webkit-text-fill-color: #edf5fb !important;
+    background: transparent !important;
+}
+[data-testid="stSidebar"] div[data-baseweb="select"] svg {
+    color: #c7d8e6 !important;
+    fill: #c7d8e6 !important;
+}
+[data-testid="stSidebar"] div[data-baseweb="select"]:focus-within > div,
+[data-testid="stSidebar"] div[data-baseweb="input"]:focus-within > div {
+    border-color: #35cbbb !important;
+    box-shadow: 0 0 0 1px rgba(53, 203, 187, .2) !important;
+}
+/* Keep the analysis action prominent and full width in the sidebar. */
+[data-testid="stSidebar"] [data-testid="stButton"] > button {
+    width: 100% !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button[kind="primary"] {
+    color: #f5fffe !important;
+    background: linear-gradient(105deg, #18a99d, #117f83) !important;
+    border: 1px solid rgba(82, 231, 213, .62) !important;
+    box-shadow: 0 5px 16px rgba(10, 139, 132, .2) !important;
+}
+[data-testid="stSidebar"] [data-testid="stButton"] > button[kind="primary"]:hover {
+    background: linear-gradient(105deg, #20bcae, #15969a) !important;
+    border-color: #70eee0 !important;
+}
+
 </style>
 <div class="hero"><div class="eyebrow">Market intelligence workspace</div><h1>Stock Market Intelligence</h1><p>A focused workspace for Indian equity research, technical analysis and company intelligence.</p></div>
 """,unsafe_allow_html=True)
@@ -373,41 +589,49 @@ selected_period = st.sidebar.selectbox(
 period = period_options[selected_period]
 
 st.sidebar.markdown("---")
-st.sidebar.markdown('<div class="sidebar-section-label">Workspace navigation</div>', unsafe_allow_html=True)
-page_options = [
-    "Dashboard",
-    "Stock Analysis",
-    "Stock Comparison",
-    "Fundamental Analysis",
-    "Stock Health Score",
-    "Peer Comparison",
-    "Watchlist Intelligence",
-    "Financial Trends",
-    "Research Reports",
-    "Analysis History",
-]
-if "active_page" not in st.session_state:
+st.sidebar.markdown(
+    '<div class="sidebar-section-label">Workspace navigation</div>',
+    unsafe_allow_html=True,
+)
+
+# Keep navigation destinations and their existing page-rendering logic intact.
+# Button-based navigation removes the radio control entirely.
+page_groups = {
+    "OVERVIEW": [("Dashboard", "⌂")],
+    "MARKET ANALYSIS": [("Stock Analysis", "↗"), ("Stock Comparison", "⇄")],
+    "COMPANY INTELLIGENCE": [
+        ("Fundamental Analysis", "▤"),
+        ("Stock Health Score", "◉"),
+        ("Peer Comparison", "▦"),
+        ("Financial Trends", "⌁"),
+    ],
+    "PORTFOLIO": [("Watchlist Intelligence", "☆")],
+    "RESEARCH & REPORTS": [
+        ("Research Reports", "▧"),
+        ("Analysis History", "◷"),
+    ],
+}
+page_options = [page for items in page_groups.values() for page, _ in items]
+if "active_page" not in st.session_state or st.session_state.active_page not in page_options:
     st.session_state.active_page = "Dashboard"
 
-page_icons = {
-    "Dashboard": "⌂",
-    "Stock Analysis": "↗",
-    "Stock Comparison": "⇄",
-    "Fundamental Analysis": "▤",
-    "Stock Health Score": "◉",
-    "Peer Comparison": "⊞",
-    "Watchlist Intelligence": "☆",
-    "Financial Trends": "⌁",
-    "Research Reports": "▧",
-    "Analysis History": "◷",
-}
-active_page = st.sidebar.radio(
-    "Navigate",
-    page_options,
-    key="active_page",
-    format_func=lambda page: f"{page_icons.get(page, '•')}   {page}",
-    label_visibility="collapsed",
-)
+for group_name, items in page_groups.items():
+    st.sidebar.markdown(
+        f'<div class="sidebar-section-label nav-group-label">{group_name}</div>',
+        unsafe_allow_html=True,
+    )
+    for page_name, page_icon in items:
+        is_active = st.session_state.active_page == page_name
+        if st.sidebar.button(
+            f"{page_icon}   {page_name}",
+            key=f"nav_{page_name.lower().replace(' ', '_')}",
+            type="primary" if is_active else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state.active_page = page_name
+            st.rerun()
+
+active_page = st.session_state.active_page
 
 
 
@@ -472,7 +696,12 @@ if active_page == "Stock Analysis":
         st.session_state.analyzed_symbol = None
 
 
-    if st.sidebar.button("Analyze Stock"):
+    if st.sidebar.button(
+        "↗  Analyze Stock",
+        key="analyze_stock_action",
+        type="primary",
+        use_container_width=True,
+    ):
 
         if symbol is None:
 
@@ -1200,9 +1429,18 @@ if active_page == "Fundamental Analysis":
             ("Exchange", report.get("Exchange")),
             ("Currency", report.get("Currency")),
         ]
-        overview_cols = st.columns(4)
-        for column, (label, value) in zip(overview_cols, overview_fields):
-            column.metric(label, value if value not in (None, "") else "Not available")
+              # Display company overview in two rows to prevent text overlap.
+        for row_start in range(0, len(overview_fields), 2):
+            overview_cols = st.columns(2)
+
+            for column, (label, value) in zip(
+                overview_cols,
+                overview_fields[row_start:row_start + 2]
+            ):
+                column.metric(
+                    label,
+                    value if value not in (None, "") else "Not available"
+                )
 
         if report.get("Business Summary"):
             with st.expander("Business Summary"):
